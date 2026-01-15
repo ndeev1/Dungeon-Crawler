@@ -1,4 +1,5 @@
 import pygame
+from projectiles import *
 
 class Player(pygame.sprite.Sprite):
     def __init__(self):
@@ -8,14 +9,19 @@ class Player(pygame.sprite.Sprite):
         self.movement = [0, 0]
         self.level = None
         self.health = 100
-        self.bullet = None
+        self.bullets = pygame.sprite.Group()
+
+    def shoot(self):
+        bullet = Projectile(self.rect.center, self.movement)
+        self.bullets.add(bullet)
 
     def update(self):
         self.rect.move_ip(self.movement)
         if len(pygame.sprite.spritecollide(self, self.level.walls, dokill= False)):
-                self.movement[0] *= -1
-                self.movement[1] *= -1
-                self.rect.move_ip(self.movement)
+            self.movement[0] *= -1
+            self.movement[1] *= -1
+            self.rect.move_ip(self.movement)
+        self.bullets.update()
             
     #Controls
     def move_x(self, change):
@@ -35,3 +41,4 @@ class Player(pygame.sprite.Sprite):
 
     def draw(self, screen):
         screen.blit(self.image, self.rect)
+        self.bullets.draw(screen)

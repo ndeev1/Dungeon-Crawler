@@ -1,5 +1,6 @@
 import pygame, random
 from tiles import *
+from player import *
 
 class Level(pygame.sprite.Sprite):
     def __init__(self, player):
