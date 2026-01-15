@@ -7,15 +7,9 @@ pygame.init()
 
 #Configurations
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
-player = Player()
-levels = []
-current_level = None
-level_num = 0
+clock = pygame.time.Clock()
 running = True
 pygame.mouse.set_visible(False)
-
-clock = pygame.time.Clock()
-
 
 def restart():
     global player, levels, current_level, level_num
@@ -42,18 +36,19 @@ def main():
         player.movement = [0, 0]
         if keys[K_w]:
             player.move_y(-8)
-        elif keys[K_a]:
+        if keys[K_a]:
             player.move_x(-8)
-        elif keys[K_s]:
+        if keys[K_s]:
             player.move_y(8)
-        elif keys[K_d]:
+        if keys[K_d]:
             player.move_x(8)
-        elif keys[K_ESCAPE]:
+        if keys[K_ESCAPE]:
             running = False
             
-        if player.rect == current_level.exit.rect:
+        if player.rect.colliderect(current_level.exit.rect):
             restart()
             player.upLevel(current_level)
+
 
         screen.fill((0, 0, 0))
         current_level.update()

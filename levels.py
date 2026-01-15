@@ -53,7 +53,7 @@ class RandomLevel(Level):
         screen_info = pygame.display.Info()
         game_map = []
         # initialize entire map to walls
-        for i in range((screen_info.current_w // 32) + 1):
+        for i in range((screen_info.current_h // 32) + 1):
             game_map.append(["w"] * ((screen_info.current_h // 32) + 1))
         # calculate amount of tiles to convert into floor tiles
         fnum = int((len(game_map) * len(game_map[0])) * 0.5)

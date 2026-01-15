@@ -12,7 +12,7 @@ class Player(pygame.sprite.Sprite):
         self.bullets = pygame.sprite.Group()
 
     def shoot(self):
-        bullet = Projectile(self.rect.center, self.movement)
+        bullet = Projectile("images/fireball.gif", self.rect.center, self.movement, self.level)
         self.bullets.add(bullet)
 
     def update(self):
@@ -33,11 +33,6 @@ class Player(pygame.sprite.Sprite):
         self.movement = [0, 0]
         self.level = level
         self.rect.topleft = level.startPos
-
-    def downLevel(self, level):
-        self.movement = [0, 0]
-        self.level = level
-        self.rect.topleft = level.endPos
 
     def draw(self, screen):
         screen.blit(self.image, self.rect)
