@@ -7,7 +7,7 @@ class Player(pygame.sprite.Sprite):
 
         self.image = pygame.image.load("images/player.png")
         self.rect = self.image.get_rect()
-        
+
         self.movement = [0, 0]
         self.level = None
         self.bullets = pygame.sprite.Group()

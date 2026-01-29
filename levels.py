@@ -45,6 +45,9 @@ class RandomLevel(Level):
                     self.endPos = (i * 32, (j+1) * 32)
                     game_map[i][j] = "e"
                     return
+    def placeKey(self, game_map):
+        for i in range(game_map):
+            pass
 
     def draw(self, screen):
         super().draw(screen)
@@ -66,13 +69,13 @@ class RandomLevel(Level):
                 game_map[tile[0]][tile[1]] = "f"
                 count += 1
             move = random.randint(1, 4)
-            if move == 1 and tile[0] > 1:  # move up
+            if move == 1 and tile[0] > 1:
                 tile[0] -= 1
-            elif move == 2 and tile[0] < (len(game_map) - 3):  # move down
+            elif move == 2 and tile[0] < (len(game_map) - 3):
                 tile[0] += 1
-            elif move == 3 and tile[1] < (len(game_map[0]) - 3):  # move right
+            elif move == 3 and tile[1] < (len(game_map[0]) - 3):
                 tile[1] += 1
-            elif move == 4 and tile[1] > 1:  # move left
+            elif move == 4 and tile[1] > 1:
                 tile[1] -= 1
          # create tiles based on the contents of the map list
 
