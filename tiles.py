@@ -9,9 +9,9 @@ class Tile(pygame.sprite.Sprite):
 
 class Door(Tile):
     def __init__(self, pos, unlocked):
-        super().__init__(pos, "images/tiles/openDoor31.gif")
-        self.unlockedImage = "images/tiles/openDoor31.gif"
-        self.lockedImage = "images/tiles/door31.gif"
+        super().__init__(pos, "images/open door.gif")
+        self.unlockedImage = "images/open door.gif"
+        self.lockedImage = "images/closed door.gif"
         self.unlocked = unlocked
     
     def unlock(self):

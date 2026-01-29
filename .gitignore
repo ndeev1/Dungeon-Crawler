@@ -1,6 +1,7 @@
 *.zip
 __pycache__
 images
+allimages
 *.png
 *.gif
 .venv

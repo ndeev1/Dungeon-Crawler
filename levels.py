@@ -82,9 +82,9 @@ class RandomLevel(Level):
         for i in range(len(game_map)):  
             for j in range(len(game_map[i])):
                 if game_map[i][j] == "w":
-                    self.walls.add(Tile((i * 32, j * 32), "images/tiles/wall31.gif"))
+                    self.walls.add(Tile((i * 32, j * 32), "images/wall.gif"))
                 elif game_map[i][j] == "f":
-                    self.floors.add(Tile((i * 32, j * 32), "images/tiles/floor33.gif"))
+                    self.floors.add(Tile((i * 32, j * 32), "images/floor.gif"))
                 elif game_map[i][j] == "s":
                     self.entrance = Door((i * 32, j * 32), True)
                     self.floors.add(self.entrance)

@@ -8,11 +8,6 @@ class Projectile(pygame.sprite.Sprite):
         self.movement = movement
         self.level = level
 
-        if self.movement == [0, 0]:
-            self.movement[0] = 12
-        elif 8 in self.movement or -8 in self.movement:
-            self.movement = [x * 1.5 for x in self.movement]
-
     def update(self):
         if pygame.sprite.spritecollideany(self, self.level.walls):
             self.kill()
