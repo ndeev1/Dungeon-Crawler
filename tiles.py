@@ -3,6 +3,7 @@ import pygame
 class Tile(pygame.sprite.Sprite):
     def __init__(self, pos, image):
         super().__init__()
+        #set image and rect
         self.image = pygame.image.load(image)
         self.rect = self.image.get_rect()
         self.rect.topleft = pos

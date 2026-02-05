@@ -5,15 +5,15 @@ from projectiles import *
 from pygame.locals import *
 pygame.init()
 
-#Configurations
+#configurations
 screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
 clock = pygame.time.Clock()
 running = True
 pygame.mouse.set_visible(False)
+player = Player()
 
 def restart():
     global player, levels, current_level, level_num
-    player = Player()
     levels = [RandomLevel(player)]
     level_num = 0
     current_level = levels[level_num]
@@ -42,7 +42,7 @@ def main():
             player.move_y(8)
         if keys[K_d]:
             player.move_x(8)
-        if keys[K_ESCAPE]:
+        if keys[K_ESCAPE] or player.health < 1:
             running = False
             
         if player.rect.colliderect(current_level.exit.rect):

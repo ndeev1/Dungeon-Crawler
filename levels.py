@@ -1,6 +1,7 @@
 import pygame, random
 from tiles import *
 from player import *
+from enemies import *
 
 class Level(pygame.sprite.Sprite):
     def __init__(self, player):
@@ -31,6 +32,7 @@ class RandomLevel(Level):
         self.generate_level()
 
     def placeEntrance(self, game_map):
+        #loop from left side until floor is found, then place entrance
         for i in range(len(game_map)):
             for j in range(1, len(game_map[0])):
                 if game_map[i][j] == "f":
@@ -39,8 +41,9 @@ class RandomLevel(Level):
                     return
                 
     def placeExit(self, game_map):
+        #loop from right side until floor is found, then place exit
         for i in range(len(game_map) - 2, 0, -1):
-            for j in range(1, len(game_map[0] ) - 1):
+            for j in range(1, len(game_map[0]) - 1):
                 if game_map[i][j] == "f":
                     self.endPos = (i * 32, (j+1) * 32)
                     game_map[i][j] = "e"
@@ -94,3 +97,5 @@ class RandomLevel(Level):
                 elif game_map[i][j] == "e":
                     self.exit = Door((i * 32, j * 32), False)
                     self.floors.add(self.exit)
+                    enemy = Enemy("images/skeleton.gif", (i * 32, j * 32), 40, "images/bones.gif")
+                    self.enemies.add(enemy)
