@@ -25,8 +25,14 @@ class Player(pygame.sprite.Sprite):
         self.health_text = self.font.render(f"HP: {self.health}", True, ("#FFFFFF"))
 
     def shoot(self):
+        #compensate for left/right
+        source = None
+        if self.facing == 8:
+            source = self.rect.topright
+        else:
+            source = self.rect.topleft
         #create a bullet and add it to the sprite group
-        bullet = Projectile("images/fireball.gif", self.rect.center, self.aim, self.level)
+        bullet = Projectile("images/fireball.gif", source, self.aim, self.level)
         self.bullets.add(bullet)
 
     def update(self):
@@ -37,6 +43,7 @@ class Player(pygame.sprite.Sprite):
         if len(pygame.sprite.spritecollide(self, self.level.walls, dokill= False)):
             self.movement[0] *= -1
             self.movement[1] *= -1
+            self.facing *= -1
             self.rect.move_ip(self.movement)
         #heal player
         if self.health < 100 and self.ticks % 12 == 0:

@@ -5,3 +5,5 @@ allimages
 *.png
 *.gif
 .venv
+*.txt
+leaderboard.py

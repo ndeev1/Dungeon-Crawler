@@ -17,9 +17,9 @@ class Level(pygame.sprite.Sprite):
 
 
     def draw(self, screen):
-        self.enemies.draw(screen)
         self.walls.draw(screen)
         self.floors.draw(screen)
+        self.enemies.draw(screen)
         self.player.draw(screen)
     
     def update(self):
