@@ -45,11 +45,12 @@ def main():
         if keys[K_ESCAPE] or player.health < 1:
             running = False
             
-        if player.rect.colliderect(current_level.exit.rect):
+        #level up when you hit an unlocked exit
+        if player.rect.colliderect(current_level.exit.rect) and current_level.exit.unlocked:
             restart()
             player.upLevel(current_level)
 
-
+        #drawing and updating everything
         screen.fill((0, 0, 0))
         current_level.update()
         current_level.draw(screen)

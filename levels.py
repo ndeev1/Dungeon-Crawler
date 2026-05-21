@@ -11,12 +11,15 @@ class Level(pygame.sprite.Sprite):
         self.walls = pygame.sprite.Group()
         self.floors = pygame.sprite.Group()
         self.startPos = [0, 0]
+        self.keyPos = [0, 0]
         self.endPos = [0, 0]
         self.entrance = None
+        self.key = None
         self.exit = None
 
 
     def draw(self, screen):
+        #draw the game onto the screen. Bottom layer is first line of code.
         self.walls.draw(screen)
         self.floors.draw(screen)
         self.enemies.draw(screen)
@@ -48,9 +51,15 @@ class RandomLevel(Level):
                     self.endPos = (i * 32, (j+1) * 32)
                     game_map[i][j] = "e"
                     return
+                
     def placeKey(self, game_map):
-        for i in range(game_map):
-            pass
+        #make a key that unlocks the exit: loop from bottom until floor is found, then place key
+        for i in range(len(game_map[0]) - 2, 0, -1):
+            for j in range(len(game_map)):
+                if game_map[j][i] == "f":
+                    self.keyPos = (i * 32, j * 32)
+                    game_map[j][i] = "k"
+                    return
 
     def draw(self, screen):
         super().draw(screen)
@@ -80,11 +89,12 @@ class RandomLevel(Level):
                 tile[1] += 1
             elif move == 4 and tile[1] > 1:
                 tile[1] -= 1
-         # create tiles based on the contents of the map list
 
         self.placeEntrance(game_map)
         self.placeExit(game_map)
+        self.placeKey(game_map)
 
+        #fill in the map with tiles
         for i in range(len(game_map)):  
             for j in range(len(game_map[i])):
                 if game_map[i][j] == "w":
@@ -94,8 +104,11 @@ class RandomLevel(Level):
                 elif game_map[i][j] == "s":
                     self.entrance = Door((i * 32, j * 32), True)
                     self.floors.add(self.entrance)
+                elif game_map[i][j] == "k":
+                    self.key = Key((i * 32, j * 32))
+                    self.floors.add(self.key)
                 elif game_map[i][j] == "e":
                     self.exit = Door((i * 32, j * 32), False)
                     self.floors.add(self.exit)
-                    enemy = Enemy("images/skeleton.gif", (i * 32, j * 32), 40, "images/bones.gif")
+                    enemy = Enemy(self, "images/skeleton.gif", (i * 32, j * 32), 40, "images/bones.gif")
                     self.enemies.add(enemy)

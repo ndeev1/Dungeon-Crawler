@@ -10,7 +10,12 @@ class Tile(pygame.sprite.Sprite):
 
 class Door(Tile):
     def __init__(self, pos, unlocked):
-        super().__init__(pos, "images/open door.gif")
+        #change the image depending on the lock status
+        if unlocked:
+            super().__init__(pos, "images/open door.gif")
+        else:
+            super().__init__(pos, "images/closed door.gif")
+
         self.unlockedImage = "images/open door.gif"
         self.lockedImage = "images/closed door.gif"
         self.unlocked = unlocked
@@ -18,3 +23,7 @@ class Door(Tile):
     def unlock(self):
         self.unlocked = True
         self.image = pygame.image.load(self.unlockedImage)
+
+class Key(Tile):
+    def __init__(self, pos):
+        super().__init__(pos, "images/chest.gif")

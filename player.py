@@ -15,7 +15,7 @@ class Player(pygame.sprite.Sprite):
         self.aim = [12, 0]
         self.ticks = 0
         #health stuff
-        self.health = 10
+        self.health = 75
         self.font = pygame.font.Font(None, 100)
         self.health_text = self.font.render(f"HP: {self.health}", True, ("#FFFFFF"))
 
@@ -39,20 +39,24 @@ class Player(pygame.sprite.Sprite):
         #move the player, tick
         self.rect.move_ip(self.movement)
         self.ticks += 1
+
         #check for wall collision
         if len(pygame.sprite.spritecollide(self, self.level.walls, dokill= False)):
             self.movement[0] *= -1
             self.movement[1] *= -1
-            self.facing *= -1
+            #self.facing *= -1
             self.rect.move_ip(self.movement)
-        #heal player
-        if self.health < 100 and self.ticks % 12 == 0:
+
+        #partially heal player
+        if self.health < 80 and self.ticks % 60 == 0:
             self.damage(-1)
 
         #change the player's aim
         if self.aim != self.movement and self.movement != [0, 0]:
             self.aim = [self.movement[0] * 1.5, self.movement[1] * 1.5]
         self.bullets.update()
+
+        #unlock the door when chest is touched (do later)
 
     #Controls
     def move_x(self, change):
